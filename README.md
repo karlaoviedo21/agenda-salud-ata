@@ -1,45 +1,58 @@
-# Agenda de Salud · ATA Consultores
+# Health Calendar · ATA Consultores
 
-Calendario de efemérides del sector salud (Global y Venezuela) con la identidad de ATA Consultores.
+A calendar of health-sector awareness days (global and Venezuela), built with the ATA Consultores brand identity.
 
-- **Sitio:** https://agenda-de-salud-ata.vercel.app
-- **Modo incrustado:** `https://agenda-de-salud-ata.vercel.app/?embed=1` (sin barra de logo, avisa su altura al sitio que lo contiene)
+**[View the live site →](https://agenda-de-salud-ata.vercel.app)**
 
-## Archivos
+<p align="center">
+  <a href="https://agenda-de-salud-ata.vercel.app"><img src="screenshot.png" alt="Health Calendar screenshot" width="100%" /></a>
+</p>
 
-| Archivo | Qué es |
+## Features
+
+- **Three views:** Month, Week and List, with filters and search.
+- **142 awareness dates**, including movable ones (for example "second Thursday of the month").
+- **Live data:** the page reads a Google Sheet through an Apps Script JSON API and falls back to bundled data if the API is unavailable.
+- **Calendar subscription:** one-click subscribe to a public Google Calendar.
+- **Email digests:** weekly and monthly emails sent from Apps Script.
+- **Embeddable:** `?embed=1` hides the logo bar and reports the page height to the host site, so it fits inside a WordPress/Elementor page.
+- **No build step:** a single static HTML page.
+
+## Files
+
+| File | What it is |
 |---|---|
-| `index.html` | El calendario completo (vistas Mes / Semana / Lista, filtros, búsqueda, suscripción). Página estática, sin build. |
-| `ata-logo.webp` / `ata-logo.png` | Logo de ATA (webp para la web, png para los correos). |
-| `vercel.json` | Cabeceras de caché y permiso para incrustarse en iframe. |
-| `embed-wordpress.html` | Código para pegar en un widget HTML de Elementor en ataconsultores.com. |
-| `AgendaSaludATA.gs` | Script de Google Sheets: correos semanal y mensual, Google Calendar suscribible y API JSON para la web. |
-| `efemerides.csv` | Lista maestra de efemérides (142 fechas) tal como se importó a la hoja. |
+| `index.html` | The full calendar (Month / Week / List views, filters, search, subscription). Static page, no build. |
+| `ata-logo.webp` / `ata-logo.png` | ATA logo (webp for the web, png for emails). |
+| `vercel.json` | Cache headers and permission to be embedded in an iframe. |
+| `embed-wordpress.html` | Snippet to paste into an Elementor HTML widget. |
+| `AgendaSaludATA.gs` | Google Sheets script: weekly and monthly emails, subscribable Google Calendar and JSON API for the site. |
+| `efemerides.csv` | Master list of awareness dates (142 entries) as imported into the sheet. |
 
-## Configuración del calendario web
+## Configuration
 
-Al inicio del `<script>` de `index.html`:
+At the top of the `<script>` in `index.html`:
 
 ```js
 var CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbwgFwuT3UWt2mYw9XbEIHCujuEb1q4avd-5e6tZMkKUT7vr6tBFSsQW_ZHjqhUB9xFS/exec",
-  CALENDARIO_ID: "c_4b81c60910c6e9cbb473b71d9c72468f8397a0cb14332daabf45909c262333f5@group.calendar.google.com"
+  API_URL: "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec",
+  CALENDARIO_ID: "YOUR_CALENDAR_ID@group.calendar.google.com"
 };
 ```
 
-- `API_URL`: aplicación web de Apps Script (cuenta karla.oviedo@ataconsultores.com, hoja "Agenda de Salud ATA – Efemérides"). La web lee la hoja en vivo; si la API falla, usa los datos incluidos en el archivo.
-- `CALENDARIO_ID`: ID del Google Calendar público (termina en `@group.calendar.google.com`). Activa el botón "Suscribirme al calendario".
+- `API_URL`: the Apps Script web app that serves the sheet as JSON. The site reads the sheet live; if the API fails, it uses the data bundled in the file.
+- `CALENDARIO_ID`: ID of the public Google Calendar. Enables the "Subscribe to calendar" button.
 
-## Reglas de fechas móviles (columna "Regla" de la hoja)
+## Movable-date rules ("Regla" column in the sheet)
 
-| Regla | Significado |
+| Rule | Meaning |
 |---|---|
-| vacía | Fecha fija (Mes + Día) |
-| `JUE#2` | 2.º jueves del mes |
-| `DOM#U` | Último domingo del mes |
-| `VIE#U` + Día 19 | Último viernes en o antes del 19 |
-| `ULTDIA` | Último día del mes |
+| empty | Fixed date (Month + Day) |
+| `JUE#2` | 2nd Thursday of the month |
+| `DOM#U` | Last Sunday of the month |
+| `VIE#U` + Day 19 | Last Friday on or before the 19th |
+| `ULTDIA` | Last day of the month |
 
-## Despliegue
+## Deployment
 
-Vercel (proyecto `agenda-de-salud-ata`, cuenta personal). El repositorio está conectado al proyecto: cada commit a `main` publica la nueva versión.
+Hosted on Vercel. The repository is connected to the project, so every commit to `main` publishes a new version.
